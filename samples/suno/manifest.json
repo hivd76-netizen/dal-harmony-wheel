@@ -1,0 +1,194 @@
+{
+  "01": [
+    {
+      "take": 1,
+      "id": "7037ab19-7324-4d5b-862b-e72ef133ac14",
+      "duration": 49.8,
+      "file": "samples/suno/suno_01_a.m4a",
+      "sunoUrl": "https://suno.com/song/7037ab19-7324-4d5b-862b-e72ef133ac14"
+    },
+    {
+      "take": 2,
+      "id": "a05a7c2d-53f1-426b-9b34-7d580c5c585d",
+      "duration": 41.8,
+      "file": "samples/suno/suno_01_b.m4a",
+      "sunoUrl": "https://suno.com/song/a05a7c2d-53f1-426b-9b34-7d580c5c585d"
+    }
+  ],
+  "02": [
+    {
+      "take": 1,
+      "id": "82463595-b870-4260-ae7c-75bd8de1a4ed",
+      "duration": 42.0,
+      "file": "samples/suno/suno_02_a.m4a",
+      "sunoUrl": "https://suno.com/song/82463595-b870-4260-ae7c-75bd8de1a4ed"
+    },
+    {
+      "take": 2,
+      "id": "31a832a8-ec3a-4289-9762-c9e9120bfda3",
+      "duration": 49.8,
+      "file": "samples/suno/suno_02_b.m4a",
+      "sunoUrl": "https://suno.com/song/31a832a8-ec3a-4289-9762-c9e9120bfda3"
+    }
+  ],
+  "03": [
+    {
+      "take": 1,
+      "id": "f91ee413-a661-4c0f-a65d-08c5d71b9395",
+      "duration": 56.5,
+      "file": "samples/suno/suno_03_a.m4a",
+      "sunoUrl": "https://suno.com/song/f91ee413-a661-4c0f-a65d-08c5d71b9395"
+    },
+    {
+      "take": 2,
+      "id": "f322c0f9-e8b2-4516-b6d4-1e36fe5dfb94",
+      "duration": 57.6,
+      "file": "samples/suno/suno_03_b.m4a",
+      "sunoUrl": "https://suno.com/song/f322c0f9-e8b2-4516-b6d4-1e36fe5dfb94"
+    }
+  ],
+  "04": [
+    {
+      "take": 1,
+      "id": "7eb7f31e-d800-4eea-aa08-13bba844a1ae",
+      "duration": 40.1,
+      "file": "samples/suno/suno_04_a.m4a",
+      "sunoUrl": "https://suno.com/song/7eb7f31e-d800-4eea-aa08-13bba844a1ae"
+    },
+    {
+      "take": 2,
+      "id": "c24152ba-5e14-4434-897b-5bf476d539ff",
+      "duration": 42.5,
+      "file": "samples/suno/suno_04_b.m4a",
+      "sunoUrl": "https://suno.com/song/c24152ba-5e14-4434-897b-5bf476d539ff"
+    }
+  ],
+  "05": [
+    {
+      "take": 1,
+      "id": "fda4b86b-4531-41c6-834e-2f53f84e5921",
+      "duration": 105.0,
+      "file": "samples/suno/suno_05_a.m4a",
+      "sunoUrl": "https://suno.com/song/fda4b86b-4531-41c6-834e-2f53f84e5921"
+    },
+    {
+      "take": 2,
+      "id": "328151b5-6d0c-47de-8c68-b0ef940a2c47",
+      "duration": 80.9,
+      "file": "samples/suno/suno_05_b.m4a",
+      "sunoUrl": "https://suno.com/song/328151b5-6d0c-47de-8c68-b0ef940a2c47"
+    }
+  ],
+  "06": [
+    {
+      "take": 1,
+      "id": "ae6f75b9-738f-4c7a-870f-0fe2e8effd48",
+      "duration": 59.2,
+      "file": "samples/suno/suno_06_a.m4a",
+      "sunoUrl": "https://suno.com/song/ae6f75b9-738f-4c7a-870f-0fe2e8effd48"
+    },
+    {
+      "take": 2,
+      "id": "ce10f085-50b9-4f50-8b6e-48ef73e9a722",
+      "duration": 65.7,
+      "file": "samples/suno/suno_06_b.m4a",
+      "sunoUrl": "https://suno.com/song/ce10f085-50b9-4f50-8b6e-48ef73e9a722"
+    }
+  ],
+  "07": [
+    {
+      "take": 1,
+      "id": "669f2bcf-a26f-444e-b6fc-449a73e24bab",
+      "duration": 43.1,
+      "file": "samples/suno/suno_07_a.m4a",
+      "sunoUrl": "https://suno.com/song/669f2bcf-a26f-444e-b6fc-449a73e24bab"
+    },
+    {
+      "take": 2,
+      "id": "1ff2a531-9053-425e-b0c6-8a3d215ac673",
+      "duration": 48.0,
+      "file": "samples/suno/suno_07_b.m4a",
+      "sunoUrl": "https://suno.com/song/1ff2a531-9053-425e-b0c6-8a3d215ac673"
+    }
+  ],
+  "08": [
+    {
+      "take": 1,
+      "id": "634b3678-e7ba-423f-936e-5f657626c876",
+      "duration": 42.6,
+      "file": "samples/suno/suno_08_a.m4a",
+      "sunoUrl": "https://suno.com/song/634b3678-e7ba-423f-936e-5f657626c876"
+    },
+    {
+      "take": 2,
+      "id": "ad39a40e-adf1-4d0d-ba0b-753f103fd70c",
+      "duration": 40.0,
+      "file": "samples/suno/suno_08_b.m4a",
+      "sunoUrl": "https://suno.com/song/ad39a40e-adf1-4d0d-ba0b-753f103fd70c"
+    }
+  ],
+  "09": [
+    {
+      "take": 1,
+      "id": "f1293bc1-4dad-4a37-bacf-cb5fae9b44da",
+      "duration": 41.2,
+      "file": "samples/suno/suno_09_a.m4a",
+      "sunoUrl": "https://suno.com/song/f1293bc1-4dad-4a37-bacf-cb5fae9b44da"
+    },
+    {
+      "take": 2,
+      "id": "f71fb93c-d892-4b7e-829d-f779c2b2cd2b",
+      "duration": 59.4,
+      "file": "samples/suno/suno_09_b.m4a",
+      "sunoUrl": "https://suno.com/song/f71fb93c-d892-4b7e-829d-f779c2b2cd2b"
+    }
+  ],
+  "10": [
+    {
+      "take": 1,
+      "id": "f2920103-fa44-474c-90d9-f16d76f60acb",
+      "duration": 42.4,
+      "file": "samples/suno/suno_10_a.m4a",
+      "sunoUrl": "https://suno.com/song/f2920103-fa44-474c-90d9-f16d76f60acb"
+    },
+    {
+      "take": 2,
+      "id": "588a025c-b3fa-4ced-8720-7f39d71b6f02",
+      "duration": 42.2,
+      "file": "samples/suno/suno_10_b.m4a",
+      "sunoUrl": "https://suno.com/song/588a025c-b3fa-4ced-8720-7f39d71b6f02"
+    }
+  ],
+  "11": [
+    {
+      "take": 1,
+      "id": "cabfafb7-a88b-4777-9372-1a618554438b",
+      "duration": 60.0,
+      "file": "samples/suno/suno_11_a.m4a",
+      "sunoUrl": "https://suno.com/song/cabfafb7-a88b-4777-9372-1a618554438b"
+    },
+    {
+      "take": 2,
+      "id": "be8cf767-83d7-4fe7-ad7c-0592c1d25075",
+      "duration": 55.0,
+      "file": "samples/suno/suno_11_b.m4a",
+      "sunoUrl": "https://suno.com/song/be8cf767-83d7-4fe7-ad7c-0592c1d25075"
+    }
+  ],
+  "12": [
+    {
+      "take": 1,
+      "id": "930c4fd3-00e8-48f2-9ef2-86e6485c8e0b",
+      "duration": 66.1,
+      "file": "samples/suno/suno_12_a.m4a",
+      "sunoUrl": "https://suno.com/song/930c4fd3-00e8-48f2-9ef2-86e6485c8e0b"
+    },
+    {
+      "take": 2,
+      "id": "bf5eba87-7a32-4b0e-a418-24afa49f80dd",
+      "duration": 64.7,
+      "file": "samples/suno/suno_12_b.m4a",
+      "sunoUrl": "https://suno.com/song/bf5eba87-7a32-4b0e-a418-24afa49f80dd"
+    }
+  ]
+}

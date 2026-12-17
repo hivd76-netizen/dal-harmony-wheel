@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12색상환 코드 진행 교육 도감 &amp; 1:1 비교 청음실 — Dal Music Studio</title>
+  <style>
+    :root {
+      --bg-body: #262B27;
+      --bg-panel: #313732;
+      --bg-card: #383F39;
+      --bg-well: #202521;
+      --accent: #B0CAB1;
+      --accent-gold: #FDE047;
+      --text-main: #F2F5F2;
+      --text-sub: #C4CFC5;
+      --text-muted: #93A195;
+      --border-soft: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 18px 115px;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.embed-mode {
+      padding: 10px 10px 102px;
+    }
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .hero {
+      background: var(--bg-panel);
+      border-radius: 18px;
+      padding: 18px 22px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: #424B43;
+      color: #DCE8DD;
+      border: 1px solid rgba(176, 202, 177, 0.35);
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: #F6F9F6;
+      letter-spacing: -0.02em;
+    }
+    .hero-desc {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-sub);
+    }
+    /* 상단 인터랙티브 색상환 대시보드 */
+    .studio-Stage {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 16px;
+      background: var(--bg-panel);
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+    }
+    @media (max-width: 860px) {
+      .studio-Stage {
+        grid-template-columns: 1fr;
+      }
+    }
+    .wheel-pane {
+      background: #2A302B;
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid rgba(0,0,0,0.32);
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .wheel-top-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .active-pill {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #3E463F;
+      color: #F3F7F3;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+    .kind-tabs {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: #222723;
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .kind-tab {
+      border: none;
+      border-radius: 7px;
+      padding: 6px 4px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      color: #AEBBAE;
+      transition: all 0.15s;
+    }
+    .kind-tab.active {
+      background: #4A554B;
+      color: #F7FAF7;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.35);
+    }
+    .legend-row {
+      display: flex;
+      gap: 12px;
+      font-size: 0.71rem;
+      color: #B9C5BA;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+    .selector-pane {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+    @media (max-width: 580px) {
+      .preset-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .preset-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: #3B433C;
+      color: #E2EBE3;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+    }
+    .preset-btn:hover {
+      background: #465047;
+    }
+    .preset-btn.selected {
+      background: #4E5950;
+      border: 1.5px solid #B0CAB1;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.28);
+    }
+    .preset-btn.playing {
+      border: 1.5px solid var(--accent-gold);
+    }
+    .p-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+    .p-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .p-roman {
+      font-size: 0.69rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #BAC7BB;
+    }
+    .mini-play {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 800;
+      background: rgba(0,0,0,0.28);
+      color: #E7EFE8;
+      border: 1px solid rgba(255,255,255,0.16);
+      flex-shrink: 0;
+    }
+    .preset-btn.playing .mini-play {
+      background: var(--accent-gold);
+      color: #19201A;
+    }
+    .focus-box {
+      background: #272D28;
+      border-radius: 12px;
+      padding: 13px 15px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-left: 4px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: #3E473F;
+      color: #EFF5EF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .btn:hover {
+      background: #4B564D;
+    }
+    .btn-sage {
+      background: #A9C4AA;
+      color: #182019;
+      border-color: #C7DEC8;
+    }
+    .btn-sage:hover {
+      background: #BBD4BC;
+    }
+    .btn-suno {
+      background: #35424B;
+      color: #D9EEFF;
+      border-color: rgba(125, 211, 252, 0.35);
+    }
+    .btn-suno:hover {
+      background: #40515D;
+    }
+    .btn.is-playing {
+      background: var(--accent-gold) !important;
+      color: #181E19 !important;
+      border-color: #FEF08A !important;
+      box-shadow: 0 0 12px rgba(253, 224, 71, 0.38);
+    }
+    /* 하단 12종 상세 교육 카드 도감 */
+    .section-hdr {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 4px 2px;
+    }
+    .section-hdr h2 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #F4F8F4;
+    }
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .edu-card {
+      background: var(--bg-panel);
+      border-radius: 16px;
+      padding: 18px 20px;
+      border: 1px solid var(--border-soft);
+      border-left: 5px solid var(--card-accent, #B0CAB1);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scroll-margin-top: 16px;
+    }
+    .edu-card.active-card {
+      background: #374039;
+      box-shadow: 0 8px 26px rgba(0,0,0,0.36), 0 0 0 1.5px rgba(253, 224, 71, 0.45);
+    }
+    .edu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .edu-title-group {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .num-chip {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #232824;
+      color: #E4EDE5;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .edu-name {
+      font-size: 1.03rem;
+      font-weight: 800;
+      color: #F7FAF7;
+    }
+    .formula-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 8px;
+      background: #212622;
+      color: #DCEBDD;
+      border: 1px solid rgba(176,202,177,0.28);
+    }
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 760px) {
+      .edu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .info-cell {
+      background: #292F2A;
+      border-radius: 11px;
+      padding: 11px 13px;
+      border: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cell-label {
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: #A9C2AB;
+      letter-spacing: 0.01em;
+    }
+    .cell-body {
+      font-size: 0.82rem;
+      color: #E6ECE6;
+      line-height: 1.52;
+    }
+    .song-ul {
+      margin: 2px 0 0;
+      padding-left: 17px;
+      font-size: 0.81rem;
+      color: #E8F0E9;
+    }
+    .song-ul li {
+      margin-bottom: 3px;
+    }
+    .audio-bar {
+      background: #232824;
+      border-radius: 12px;
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+    .audio-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .group-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #A9B8AA;
+      margin-right: 2px;
+    }
+    /* 하단 고정 플레이어 바 */
+    .dock {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1040px, 95vw);
+      background: rgba(28, 33, 29, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(176, 202, 177, 0.42);
+      border-radius: 16px;
+      padding: 10px 16px;
+      box-shadow: 0 16px 42px rgba(0,0,0,0.65);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 9999;
+      flex-wrap: wrap;
+    }
+    .dock.visible {
+      display: flex;
+    }
+    .dock-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 200px;
+      flex: 1;
+    }
+    .dock-sub {
+      font-size: 0.7rem;
+      color: #A8C2AA;
+      font-weight: 700;
+    }
+    .dock-title {
+      font-size: 0.86rem;
+      color: #F7FAF7;
+      font-weight: 800;
+    }
+    audio {
+      height: 36px;
+      min-width: 240px;
+      flex: 1.2;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero" id="topHero">
+      <div class="hero-top">
+        <span class="badge">🎨 Dal Music Studio · 12색상환 화성 조형 도감</span>
+        <span style="font-size:0.75rem; color:#AEBBAE; font-weight:600;">12시 으뜸음 I(C) 고정 기준 · 8마디 기준 샘플 3종 &amp; Suno 40초 순수 피아노 2곡 비교</span>
+      </div>
+      <h1>🎹🎸 12색상환 코드 진행 교육 도감 &amp; 1:1 비교 청음실</h1>
+      <p class="hero-desc">
+        보이지 않는 코드 진행을 시계 방향 12색상환 원판 위의 기하학 도형으로 시각화했습니다. 위쪽 원판이나 카드를 눌러 <strong>내가 직접 만든 8마디 기준 샘플(합주·피아노·기타)</strong>과 <strong>Suno가 커버 없이 순수 화성 지시만으로 연주한 40초 피아노 트랙(1·2번곡)</strong>을 나란히 비교해 들어보세요.
+      </p>
+    </header>
+
+    <section class="studio-Stage">
+      <div class="wheel-pane">
+        <div class="wheel-top-bar">
+          <span class="active-pill" id="wheelActiveLabel">💎 01. Standard 4-Chord</span>
+          <button type="button" class="btn btn-sage" id="wheelMainPlayBtn" onclick="toggleCurrentWheelSample()">▶ 8마디 샘플 듣기</button>
+        </div>
+
+        <div class="kind-tabs">
+          <button type="button" class="kind-tab active" id="tabDuo" onclick="switchSampleKind('duo')">🎹+🎸 합주</button>
+          <button type="button" class="kind-tab" id="tabPiano" onclick="switchSampleKind('piano')">🎹 피아노만</button>
+          <button type="button" class="kind-tab" id="tabGuitar" onclick="switchSampleKind('guitar')">🎸 기타만</button>
+        </div>
+
+        <svg id="wheelSvg" viewBox="0 0 340 326" width="100%" style="max-width:328px; height:auto;"></svg>
+
+        <div class="legend-row">
+          <span><i class="dot" style="background:#BA8579;"></i>으뜸·안정(중심)</span>
+          <span><i class="dot" style="background:#BFA97A;"></i>진행·흐름(변화)</span>
+          <span><i class="dot" style="background:#95B397;"></i>텐션·차용(강조)</span>
+        </div>
+      </div>
+
+      <div class="selector-pane">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+            <strong style="font-size:0.88rem; color:#F2F6F2;">12가지 대표 코드 진행 팔레트 (클릭 시 도형 전환 · ▶ 즉시 재생)</strong>
+            <span style="font-size:0.73rem; color:#A8B6A9;" id="barCounterBadge">대기 중 · 카드를 선택해 보세요</span>
+          </div>
+          <div class="preset-grid" id="presetGrid"></div>
+        </div>
+
+        <div class="focus-box" id="focusSummaryBox"></div>
+      </div>
+    </section>
+
+    <div class="section-hdr">
+      <h2>📚 12가지 코드 진행 항목별 원리 · 대표곡 구간 · 비교 청음 카드</h2>
+      <span style="font-size:0.78rem; color:#A7B6A8;">모든 기준 샘플은 동일 조건(104 BPM · C키/동주단조 기준), Suno 샘플은 커버 없는 순수 그랜드 피아노 정박 블럭 코드로 생성되었습니다.</span>
+    </div>
+
+    <section class="cards-list" id="eduCardsContainer"></section>
+  </div>
+
+  <div class="dock" id="dockBar">
+    <div class="dock-info">
+      <span class="dock-sub" id="dockKindLabel">재생 중</span>
+      <span class="dock-title" id="dockTrackTitle">-</span>
+    </div>
+    <audio id="masterAudio" controls playsinline webkit-playsinline preload="auto"></audio>
+    <div class="btn-row" id="dockQuickSwitch"></div>
+    <button type="button" class="btn" onclick="stopPlayback()">⏹ 정지</button>
+  </div>
+
+  <script>
+    if (new URLSearchParams(location.search).get("embed") === "1") {
+      document.body.classList.add("embed-mode");
+    }
+
+    const CLOCK_NOTES = [
+      { idx: 0, roman: "I", note: "C" },
+      { idx: 1, roman: "bII", note: "Db" },
+      { idx: 2, roman: "ii", note: "D" },
+      { idx: 3, roman: "bIII", note: "Eb" },
+      { idx: 4, roman: "III/iii", note: "E" },
+      { idx: 5, roman: "IV/iv", note: "F" },
+      { idx: 6, roman: "#IV°", note: "Gb" },
+      { idx: 7, roman: "V", note: "G" },
+      { idx: 8, roman: "bVI", note: "Ab" },
+      { idx: 9, roman: "vi", note: "A" },
+      { idx: 10, roman: "bVII", note: "Bb" },
+      { idx: 11, roman: "vii°", note: "B" }
+    ];
+
+    const CHORDS = [{"num": "01", "semi": 0, "emoji": "💎", "nameEN": "Standard 4-Chord", "nameKR": "스탠다드 4코드 (머니 코드)", "roman": "I – V – vi – IV", "chordsC": "C – G – Am – F", "bars8": "C | G | Am | F  //  C | G | Am–F | C", "accent": "#EF4444", "group": "① 밝은 균형 · 추진 · 여백", "steps": [{"clock": 0, "label": "I(C)", "role": "unity"}, {"clock": 7, "label": "V(G)", "role": "variety"}, {"clock": 9, "label": "vi(Am)", "role": "unity"}, {"clock": 5, "label": "IV(F)", "role": "emphasis"}], "geometry": "12시(I) → 7시(V) → 9시(vi) → 5시(IV)로 원판 상하·좌우 무게중심을 고르게 짚는 가장 안정적인 균형 사각형입니다.", "principle": "으뜸화음(I)의 평온함에서 딸림화음(V)으로 긴장을 준 뒤, 나란한 단화음(vi)을 한 번 거쳐 서정성을 더하고 버금딸림화음(IV)으로 포근하게 감싸 안으며 첫 코드로 귀환합니다. 밝은 장화음 3개 사이에 단화음 1개가 절묘하게 끼어 있어 질리지 않는 대중성을 만듭니다.", "songs": ["The Beatles – 〈Let It Be〉 : 피아노 도입부 및 1절 벌스(\"When I find myself in times of trouble...\") 첫 4마디", "Jason Mraz – 〈I'm Yours〉 : 통기타 인트로부터 곡 전체를 이끄는 메인 4코드 루프"], "usageTip": "대중 팝·발라드·모던 록의 후렴(Chorus)이나 벌스 어디에 두어도 멜로디를 단단하게 받아주는 기준점 역할을 합니다.", "mp3Duo": "samples/wheel/semi_00_duo.mp3", "mp3Piano": "samples/wheel/semi_00_piano.mp3", "mp3Guitar": "samples/wheel/semi_00_guitar.mp3", "sunoTracks": [{"take": 1, "id": "7037ab19-7324-4d5b-862b-e72ef133ac14", "duration": 49.8, "file": "samples/suno/suno_01_a.m4a", "sunoUrl": "https://suno.com/song/7037ab19-7324-4d5b-862b-e72ef133ac14"}, {"take": 2, "id": "a05a7c2d-53f1-426b-9b34-7d580c5c585d", "duration": 41.8, "file": "samples/suno/suno_01_b.m4a", "sunoUrl": "https://suno.com/song/a05a7c2d-53f1-426b-9b34-7d580c5c585d"}]}, {"num": "02", "semi": 5, "emoji": "🌃", "nameEN": "Royal Road", "nameKR": "로열 로드 (왕도 진행)", "roman": "IV – V – iii – vi", "chordsC": "Fmaj7 – G – Em7 – Am7", "bars8": "Fmaj7 | G | Em7 | Am7  //  Fmaj7 | G | Em7 | Am9", "accent": "#06B6D4", "group": "① 밝은 균형 · 추진 · 여백", "steps": [{"clock": 5, "label": "IV(F)", "role": "unity"}, {"clock": 7, "label": "V(G)", "role": "variety"}, {"clock": 4, "label": "iii(Em)", "role": "variety"}, {"clock": 9, "label": "vi(Am)", "role": "emphasis"}], "geometry": "12시 으뜸화음(I) 자리를 끝까지 비워둔 채 5시(IV) → 7시(V) → 4시(iii) → 9시(vi)만 순환하는 '미완결 추진형' 사각형입니다.", "principle": "원래 V(G) 다음에는 집인 I(C)으로 해결되어야 하지만, 이를 피해 대리화음인 iii(Em7)와 vi(Am7)로 우회합니다. 마침표를 찍지 않고 쉼표로 이어지기 때문에 아련한 감성과 함께 다음 마디를 계속 부르는 강한 추진력이 생깁니다.", "songs": ["박효신 – 〈눈의 꽃〉 (나카시마 미카 원곡) : 후렴구(\"꽃이 피는 계절이 다시 돌아오면...\") 시작 4마디", "소녀시대 – 〈다시 만난 세계〉 / 여자친구 – 〈시간을 달려서〉 : 가슴 벅차게 달려 나가는 메인 후렴 훅 구간"], "usageTip": "K-Pop·J-Pop·애니메이션 오프닝의 후렴구에서 벅차오르는 청춘 감성과 멈추지 않는 질주감을 만들고 싶을 때 가장 효과적입니다.", "mp3Duo": "samples/wheel/semi_05_duo.mp3", "mp3Piano": "samples/wheel/semi_05_piano.mp3", "mp3Guitar": "samples/wheel/semi_05_guitar.mp3", "sunoTracks": [{"take": 1, "id": "82463595-b870-4260-ae7c-75bd8de1a4ed", "duration": 42.0, "file": "samples/suno/suno_02_a.m4a", "sunoUrl": "https://suno.com/song/82463595-b870-4260-ae7c-75bd8de1a4ed"}, {"take": 2, "id": "31a832a8-ec3a-4289-9762-c9e9120bfda3", "duration": 49.8, "file": "samples/suno/suno_02_b.m4a", "sunoUrl": "https://suno.com/song/31a832a8-ec3a-4289-9762-c9e9120bfda3"}]}, {"num": "03", "semi": 4, "emoji": "🍷", "nameEN": "Secondary Dominant", "nameKR": "세컨더리 도미넌트 (마루사 진행)", "roman": "IV – III7 – vi – ii", "chordsC": "Fmaj7 – E7 – Am7 – Dm9", "bars8": "Fmaj7 | E7 | Am7 | Dm9  //  Fmaj7 | E7 | Am7–D9 | Am9", "accent": "#F59E0B", "group": "② 도회적 견인 · 5도권 & 거울 루프", "steps": [{"clock": 5, "label": "IV(F)", "role": "unity"}, {"clock": 4, "label": "III7(E7)", "role": "emphasis"}, {"clock": 9, "label": "vi(Am)", "role": "unity"}, {"clock": 2, "label": "ii(Dm)", "role": "variety"}], "geometry": "5시(IV)에서 바로 옆 4시(III7)로 반음 내려앉으며 스파크를 일으킨 뒤 9시(vi) → 2시(ii)의 5도권 사슬로 미끄러지는 비대칭 도형입니다.", "principle": "2번 왕도 진행의 부드러운 iii(Em, 미-솔-시) 코드에서 가운데 3음을 반음 높여 매운맛의 부속화음 III7(E7, 미-솔#-시-레)으로 바꾼 기법입니다. 원래 C장조에 없는 '솔#' 음이 다음 코드인 Am7의 '라' 음을 자석처럼 강하게 끌어당겨 도회적이고 세련된 긴장을 만듭니다.", "songs": ["Grover Washington Jr. – 〈Just the Two of Us〉 : 메인 후렴(\"Just the two of us, we can make it if we try...\") 구간", "시이나 링고 – 〈마루노우치 새디스틱〉 : 도입부 일렉피아노부터 전 구간을 관통하는 시그니처 루프"], "usageTip": "시티팝·어반 R&B·세련된 미디엄 템포 팝에서 단조롭지 않고 성숙한 밤거리 무드를 한 번에 잡아주는 핵심 루프입니다.", "mp3Duo": "samples/wheel/semi_04_duo.mp3", "mp3Piano": "samples/wheel/semi_04_piano.mp3", "mp3Guitar": "samples/wheel/semi_04_guitar.mp3", "sunoTracks": [{"take": 1, "id": "f91ee413-a661-4c0f-a65d-08c5d71b9395", "duration": 56.5, "file": "samples/suno/suno_03_a.m4a", "sunoUrl": "https://suno.com/song/f91ee413-a661-4c0f-a65d-08c5d71b9395"}, {"take": 2, "id": "f322c0f9-e8b2-4516-b6d4-1e36fe5dfb94", "duration": 57.6, "file": "samples/suno/suno_03_b.m4a", "sunoUrl": "https://suno.com/song/f322c0f9-e8b2-4516-b6d4-1e36fe5dfb94"}]}, {"num": "04", "semi": 8, "emoji": "🪞", "nameEN": "Parallel Minor Loop", "nameKR": "패럴렐 마이너 (동주단조 거울 루프)", "roman": "bVI – V7 – i – iv", "chordsC": "Abmaj7 – G7 – Cm7 – Fm7", "bars8": "Abmaj7 | G7 | Cm7 | Fm7  //  Abmaj7 | G7 | Cm7–Fm7 | Cm9", "accent": "#8B5CF6", "group": "② 도회적 견인 · 5도권 & 거울 루프", "steps": [{"clock": 8, "label": "bVI(Ab)", "role": "unity"}, {"clock": 7, "label": "V7(G7)", "role": "emphasis"}, {"clock": 0, "label": "i(Cm)", "role": "unity"}, {"clock": 5, "label": "iv(Fm)", "role": "variety"}], "geometry": "3번 마루사 진행(5시→4시→9시→2시)을 으뜸음 C축 기준으로 정확히 좌우 거울 대칭 이동시킨(8시→7시→12시→5시) 단조 도형입니다.", "principle": "같은 으뜸음 단조(C Minor)에서 Abmaj7(bVI)의 몽환적인 7화음 울림 직후 반음 아래 G7(V7)으로 미끄러져 내려가 Cm7(i)을 조여 줍니다. 밝은 장조 기운을 완전히 걷어낸 채 농밀하고 끈적하게 감기는 심야의 색채를 만듭니다.", "songs": ["Childish Gambino – 〈Redbone〉 / Daniel Caesar – 〈Best Part〉 계열의 심야 네오소울·R&B 훅 루프", "Billie Eilish 계열 모던 다크 팝의 bVI → V7 → i 반음 하행 베이스 루프 구간"], "usageTip": "네오소울·다크 R&B·몽환적인 새벽 감성 곡에서 벌스와 후렴 전체를 하나의 최면적인 그루브로 묶어줄 때 유용합니다.", "mp3Duo": "samples/wheel/semi_08_duo.mp3", "mp3Piano": "samples/wheel/semi_08_piano.mp3", "mp3Guitar": "samples/wheel/semi_08_guitar.mp3", "sunoTracks": [{"take": 1, "id": "7eb7f31e-d800-4eea-aa08-13bba844a1ae", "duration": 40.1, "file": "samples/suno/suno_04_a.m4a", "sunoUrl": "https://suno.com/song/7eb7f31e-d800-4eea-aa08-13bba844a1ae"}, {"take": 2, "id": "c24152ba-5e14-4434-897b-5bf476d539ff", "duration": 42.5, "file": "samples/suno/suno_04_b.m4a", "sunoUrl": "https://suno.com/song/c24152ba-5e14-4434-897b-5bf476d539ff"}]}, {"num": "05", "semi": 2, "emoji": "☕", "nameEN": "ii–V–I Turnaround", "nameKR": "투파이브원 순환 (5도권 턴어라운드)", "roman": "ii – V – I – VI7", "chordsC": "Dm9 – G13 – Cmaj9 – A13", "bars8": "Dm9 | G13 | Cmaj9 | A13  //  Dm9 | G13 | Dm9–G13 | Cmaj9", "accent": "#10B981", "group": "② 도회적 견인 · 5도권 & 거울 루프", "steps": [{"clock": 2, "label": "ii(Dm)", "role": "variety"}, {"clock": 7, "label": "V(G7)", "role": "variety"}, {"clock": 0, "label": "I(C)", "role": "unity"}, {"clock": 9, "label": "VI7(A7)", "role": "emphasis"}], "geometry": "2시(ii) → 7시(V) → 12시(I) → 9시(VI7)로 시계 원판의 5도권 간격을 톱니바퀴처럼 맞물려 돌아 제자리(2시)로 되감기는 순환 도형입니다.", "principle": "재즈 화성의 기본 문법인 준비(ii) → 긴장(V) → 해결(I) 뒤에, 다시 첫 코드 Dm(ii)를 불러들이는 부속화음 A7(VI7)을 붙였습니다. 3화음 대신 9th·13th 확장 텐션을 얹으면 카페 음악 특유의 포근하고 입체적인 화음 결이 살아납니다.", "songs": ["Maroon 5 – 〈Sunday Morning〉 : 피아노 인트로부터 벌스·후렴 전체를 이끄는 Dm9 – G13 – Cmaj9 대표 루프", "Frank Sinatra – 〈Fly Me to the Moon〉 : 1절 도입 순환(\"Fly me to the moon...\") 직후 이어지는 정통 투파이브원 구간"], "usageTip": "재즈·보사노바·Lo-fi·어쿠스틱 카페 팝에서 물 흐르듯 자연스럽고 따뜻한 화성 순환을 만들 때 정석으로 쓰입니다.", "mp3Duo": "samples/wheel/semi_02_duo.mp3", "mp3Piano": "samples/wheel/semi_02_piano.mp3", "mp3Guitar": "samples/wheel/semi_02_guitar.mp3", "sunoTracks": [{"take": 1, "id": "fda4b86b-4531-41c6-834e-2f53f84e5921", "duration": 105.0, "file": "samples/suno/suno_05_a.m4a", "sunoUrl": "https://suno.com/song/fda4b86b-4531-41c6-834e-2f53f84e5921"}, {"take": 2, "id": "328151b5-6d0c-47de-8c68-b0ef940a2c47", "duration": 80.9, "file": "samples/suno/suno_05_b.m4a", "sunoUrl": "https://suno.com/song/328151b5-6d0c-47de-8c68-b0ef940a2c47"}]}, {"num": "06", "semi": 10, "emoji": "🌅", "nameEN": "Modal Interchange", "nameKR": "모달 인터체인지 (단조 차용 여운)", "roman": "I – bVII – IV – iv", "chordsC": "C – Bb – F – Fm6", "bars8": "C | Bb | F | Fm6  //  C | Bb | F–Fm6 | C", "accent": "#F43F5E", "group": "③ 노을빛 반전 · 120° 차원 도약", "steps": [{"clock": 0, "label": "I(C)", "role": "unity"}, {"clock": 10, "label": "bVII(Bb)", "role": "variety"}, {"clock": 5, "label": "IV(F)", "role": "unity"}, {"clock": 5, "label": "iv(Fm6)", "role": "emphasis"}], "geometry": "12시(I)에서 왼쪽 10시(bVII)로 시야를 활짝 넓혔다가, 5시 자리에서 밝은 장화음(IV)이 같은 위치의 단화음(iv)으로 색온도가 가라앉는 변색 구조입니다.", "principle": "같은 으뜸음의 다른 선법(믹솔리디안·단조)에서 화음 두 개를 빌려옵니다. 먼저 bVII(Bb) 코드가 시원한 수평선 같은 개방감을 열고, 마지막에 밝은 F(파-라-도)의 '라' 음이 Fm6(파-라b-도-레)의 '라b'으로 반음 내려앉으며 노을이 지는 듯한 아련한 향수를 남깁니다.", "songs": ["Oasis – 〈Don't Look Back in Anger〉 : 엔딩 아웃트로(\"At least not today...\")의 F → Fm → C 감성 종지 구간", "The Beatles – 〈Hey Jude〉 후반부 대합창(\"Na-na-na...\")의 C – Bb – F – C 개방 진행 & 〈In My Life〉 벌스 끝 IV→iv 종지"], "usageTip": "브릿팝·록 발라드·영화 엔딩 크레딧이나 곡의 아웃트로(Outro)에서 긴 여운과 낭만적인 노스탤지어를 남길 때 탁월합니다.", "mp3Duo": "samples/wheel/semi_10_duo.mp3", "mp3Piano": "samples/wheel/semi_10_piano.mp3", "mp3Guitar": "samples/wheel/semi_10_guitar.mp3", "sunoTracks": [{"take": 1, "id": "ae6f75b9-738f-4c7a-870f-0fe2e8effd48", "duration": 59.2, "file": "samples/suno/suno_06_a.m4a", "sunoUrl": "https://suno.com/song/ae6f75b9-738f-4c7a-870f-0fe2e8effd48"}, {"take": 2, "id": "ce10f085-50b9-4f50-8b6e-48ef73e9a722", "duration": 65.7, "file": "samples/suno/suno_06_b.m4a", "sunoUrl": "https://suno.com/song/ce10f085-50b9-4f50-8b6e-48ef73e9a722"}]}, {"num": "07", "semi": 9, "emoji": "🔥", "nameEN": "Andalusian Cadence", "nameKR": "안달루시안 케이던스 (계단식 하행 종지)", "roman": "vi – V – IV – III7", "chordsC": "Am – G – F – E7", "bars8": "Am | G | F | E7  //  Am | G | F–E7 | Am", "accent": "#A855F7", "group": "④ 계단식 하행 · 반음 마찰 · 고전 격정", "steps": [{"clock": 9, "label": "vi(Am)", "role": "unity"}, {"clock": 7, "label": "V(G)", "role": "variety"}, {"clock": 5, "label": "IV(F)", "role": "variety"}, {"clock": 4, "label": "III7(E7)", "role": "emphasis"}], "geometry": "9시(vi)에서 시작해 7시(V) → 5시(IV) → 4시(III7)까지 시계 반대 방향으로 한 계단씩 단호하게 내려찍는 부채꼴 하행 곡선입니다.", "principle": "베이스 음이 '라 → 솔 → 파 → 미'로 한 음씩 결연하게 추락합니다. 특히 세 번째 F에서 마지막 E7으로 떨어질 때 반음 간격과 장3도(솔#) 도미넌트 인력이 맞물리면서 스페인 플라멩코와 하드록 특유의 비장한 카리스마가 터져 나옵니다.", "songs": ["Bon Jovi – 〈Runaway〉 : 곡 시작과 동시에 터져 나오는 강렬한 신스 건반 인트로 4마디(Am – G – F – E7)", "Ray Charles – 〈Hit the Road Jack〉 : 곡 전체를 끌고 가는 계단식 하행 베이스 & 보컬 주고받기 구간"], "usageTip": "강렬한 첫인상이 필요한 인트로(Intro) 리프나 걸크러쉬 K-Pop·라틴 팝·하드록의 단조 메인 테마에 즉각적인 추진력을 줍니다.", "mp3Duo": "samples/wheel/semi_09_duo.mp3", "mp3Piano": "samples/wheel/semi_09_piano.mp3", "mp3Guitar": "samples/wheel/semi_09_guitar.mp3", "sunoTracks": [{"take": 1, "id": "669f2bcf-a26f-444e-b6fc-449a73e24bab", "duration": 43.1, "file": "samples/suno/suno_07_a.m4a", "sunoUrl": "https://suno.com/song/669f2bcf-a26f-444e-b6fc-449a73e24bab"}, {"take": 2, "id": "1ff2a531-9053-425e-b0c6-8a3d215ac673", "duration": 48.0, "file": "samples/suno/suno_07_b.m4a", "sunoUrl": "https://suno.com/song/1ff2a531-9053-425e-b0c6-8a3d215ac673"}]}, {"num": "08", "semi": 3, "emoji": "🌌", "nameEN": "Chromatic Mediant", "nameKR": "크로매틱 미디언트 (120° 장3도 차원 도약)", "roman": "I – bVI – III – I", "chordsC": "C – Ab – E – C", "bars8": "C | Ab | E | C  //  C | Ab | E | C", "accent": "#EC4899", "group": "③ 노을빛 반전 · 120° 차원 도약", "steps": [{"clock": 0, "label": "I(C)", "role": "unity"}, {"clock": 8, "label": "bVI(Ab)", "role": "variety"}, {"clock": 4, "label": "III(E)", "role": "emphasis"}, {"clock": 0, "label": "I(C)", "role": "unity"}], "geometry": "원판의 12시(C) · 8시(Ab) · 4시(E) 세 지점을 정확히 120° 등간격으로 연결하는 완벽한 대칭 정삼각형(△)입니다.", "principle": "하나의 일반 음계(다장조) 안에서는 절대 함께 존재할 수 없는 '장3도(4반음) 간격의 밝은 장화음 3개'를 직접 연결합니다. 화음이 바뀔 때마다 공통음 하나를 축으로 나머지 음들이 반음씩 이동하며 일상적인 조성 중력을 벗어나 우주나 판타지 차원이 열리는 경외감을 일으킵니다.", "songs": ["John Williams – 〈스타워즈〉 / Hans Zimmer – 〈인터스텔라〉 등 할리우드 SF·판타지 OST의 장3도 장화음 브라스 전환 구간", "영화 예고편(트레일러) 오프닝이나 게임 판타지 월드맵 테마에서 시야가 거대하게 확장되는 도입·브릿지 구간"], "usageTip": "시네마틱 오케스트라 도입부나 일반 팝·록 곡의 브릿지(Bridge)에서 분위기를 다른 차원으로 단숨에 전환할 때 강력한 무기가 됩니다.", "mp3Duo": "samples/wheel/semi_03_duo.mp3", "mp3Piano": "samples/wheel/semi_03_piano.mp3", "mp3Guitar": "samples/wheel/semi_03_guitar.mp3", "sunoTracks": [{"take": 1, "id": "634b3678-e7ba-423f-936e-5f657626c876", "duration": 42.6, "file": "samples/suno/suno_08_a.m4a", "sunoUrl": "https://suno.com/song/634b3678-e7ba-423f-936e-5f657626c876"}, {"take": 2, "id": "ad39a40e-adf1-4d0d-ba0b-753f103fd70c", "duration": 40.0, "file": "samples/suno/suno_08_b.m4a", "sunoUrl": "https://suno.com/song/ad39a40e-adf1-4d0d-ba0b-753f103fd70c"}]}, {"num": "09", "semi": 1, "emoji": "⚡", "nameEN": "Phrygian Cadence", "nameKR": "프리지안 케이던스 (단2도 반음 마찰)", "roman": "i – bII – bVII – i", "chordsC": "Cm – Db – Bb – Cm", "bars8": "Cm | Db | Bb | Cm  //  Cm | Db | Bb–Db | Cm", "accent": "#F97316", "group": "④ 계단식 하행 · 반음 마찰 · 고전 격정", "steps": [{"clock": 0, "label": "i(Cm)", "role": "unity"}, {"clock": 1, "label": "bII(Db)", "role": "emphasis"}, {"clock": 10, "label": "bVII(Bb)", "role": "variety"}, {"clock": 0, "label": "i(Cm)", "role": "unity"}], "geometry": "12시 으뜸단화음(Cm)과 바로 옆 1시 화음(Db)이 불과 1칸(30°, 반음) 간격으로 날카롭게 맞부딪히는 예각 삼각형입니다.", "principle": "프리지안 선법의 상징인 '플랫 투(bII, Db 장화음)'가 으뜸음(C) 바로 반음 위에서 짓누르듯 마찰을 일으킵니다. 밝은 해결감 대신 사막의 열기, 추격전, 다크 일렉트로닉·트랩 비트 특유의 서늘하고 위압적인 긴장감을 즉시 발동시킵니다.", "songs": ["Hans Zimmer – 〈듄(Dune)〉 & 〈매드맥스: 분노의 도로〉 OST : 사막과 전투 추격전의 i ↔ bII 반음 저음 리프 구간", "Kendrick Lamar – 〈HUMBLE.〉 / Travis Scott 계열 다크 트랩 비트 및 Metallica – 〈Wherever I May Roam〉 인트로"], "usageTip": "다크 힙합·트랩·인더스트리얼 록·보스전 액션 테마에서 단 두세 개의 코드만으로 압도적인 긴장감을 유지할 때 최적입니다.", "mp3Duo": "samples/wheel/semi_01_duo.mp3", "mp3Piano": "samples/wheel/semi_01_piano.mp3", "mp3Guitar": "samples/wheel/semi_01_guitar.mp3", "sunoTracks": [{"take": 1, "id": "f1293bc1-4dad-4a37-bacf-cb5fae9b44da", "duration": 41.2, "file": "samples/suno/suno_09_a.m4a", "sunoUrl": "https://suno.com/song/f1293bc1-4dad-4a37-bacf-cb5fae9b44da"}, {"take": 2, "id": "f71fb93c-d892-4b7e-829d-f779c2b2cd2b", "duration": 59.4, "file": "samples/suno/suno_09_b.m4a", "sunoUrl": "https://suno.com/song/f71fb93c-d892-4b7e-829d-f779c2b2cd2b"}]}, {"num": "10", "semi": 6, "emoji": "🎭", "nameEN": "Subdominant Minor", "nameKR": "서브도미넌트 마이너 (드라마틱 명암 반전)", "roman": "I – III7 – IV – iv", "chordsC": "C – E7 – F – Fm", "bars8": "C | E7 | F | Fm  //  C | E7 | F–Fm | C", "accent": "#38BDF8", "group": "③ 노을빛 반전 · 120° 차원 도약", "steps": [{"clock": 0, "label": "I(C)", "role": "unity"}, {"clock": 4, "label": "III7(E7)", "role": "emphasis"}, {"clock": 5, "label": "IV(F)", "role": "unity"}, {"clock": 5, "label": "iv(Fm)", "role": "emphasis"}], "geometry": "12시(I)에서 4시(III7)로 감정을 급격히 끌어올려 5시(IV)의 환한 정점을 찍은 직후, 같은 5시 자리에서 단화음(iv)으로 무너져 내리는 반전 도형입니다.", "principle": "화음 내부의 가이드 음(내성부 라인 클리셰)이 '솔(C) → 솔#(E7) → 라(F)'로 반음씩 벅차게 치솟았다가 마지막 순간 '라b(Fm)'으로 꺾여 내려앉습니다. 환하게 웃던 표정이 순식간에 울컥하는 눈물로 바뀌는 듯한 가장 극적인 감정 낙차를 만듭니다.", "songs": ["Radiohead – 〈Creep〉 : 곡 처음부터 끝까지 관통하는 전설의 4코드(원곡 G키: G – B7 – C – Cm) 전체", "디즈니 애니메이션 주제곡(〈Part of Your World〉 등) 및 한국형 드라마틱 발라드의 클라이맥스 직후 가슴 찡한 반전 소절"], "usageTip": "발라드·얼터너티브 록·뮤지컬 넘버의 후렴 마지막 줄이나 브릿지 끝자락에 배치하면 청자의 감정을 단번에 뒤흔들 수 있습니다.", "mp3Duo": "samples/wheel/semi_06_duo.mp3", "mp3Piano": "samples/wheel/semi_06_piano.mp3", "mp3Guitar": "samples/wheel/semi_06_guitar.mp3", "sunoTracks": [{"take": 1, "id": "f2920103-fa44-474c-90d9-f16d76f60acb", "duration": 42.4, "file": "samples/suno/suno_10_a.m4a", "sunoUrl": "https://suno.com/song/f2920103-fa44-474c-90d9-f16d76f60acb"}, {"take": 2, "id": "588a025c-b3fa-4ced-8720-7f39d71b6f02", "duration": 42.2, "file": "samples/suno/suno_10_b.m4a", "sunoUrl": "https://suno.com/song/588a025c-b3fa-4ced-8720-7f39d71b6f02"}]}, {"num": "11", "semi": 7, "emoji": "☀️", "nameEN": "Suspended Cadence", "nameKR": "서스펜디드 케이던스 (3음 생략 무채색 여백)", "roman": "I – Vsus4 – vi – IV", "chordsC": "Csus2 – Gsus4 – Asus4 – Fsus2", "bars8": "Csus2 | Gsus4 | Asus4 | Fsus2  //  Csus2 | Gsus4 | Asus4–Fsus2 | Csus2", "accent": "#3B82F6", "group": "① 밝은 균형 · 추진 · 여백", "steps": [{"clock": 0, "label": "Isus2(C)", "role": "unity"}, {"clock": 7, "label": "Vsus4(G)", "role": "emphasis"}, {"clock": 9, "label": "visus4(A)", "role": "unity"}, {"clock": 5, "label": "IVsus2(F)", "role": "variety"}], "geometry": "1번 스탠다드 4코드와 원판 동선(12시→7시→9시→5시)은 같지만, 장·단조 색채를 결정하는 3음을 비워내어 투명한 윤곽선으로 떠 있는 도형입니다.", "principle": "화음에서 '밝다(장3도)'거나 '슬프다(단3도)'고 감정을 단정 짓는 3음을 빼고 그 자리에 2도(sus2)나 4도(sus4) 음을 걸어 둡니다. 해결될 듯 말 듯 공중에 맑게 부유하는 울림 덕분에 새벽 공기처럼 탁 트인 여백과 설렘이 만들어집니다.", "songs": ["U2 – 〈With or Without You〉 / Coldplay – 〈Yellow〉 · 〈Viva La Vida〉 도입부의 탁 트인 서스펜디드 공간감", "방탄소년단(BTS) – 〈봄날〉 : 도입부 신스와 기타가 장·단을 단정 짓지 않고 아련하게 떠 있는 인트로 구간"], "usageTip": "곡의 인트로(Intro)나 1절 벌스에서 감정을 성급하게 드러내지 않고 맑고 넓은 공간감을 먼저 깔아줄 때 특히 빛을 발합니다.", "mp3Duo": "samples/wheel/semi_07_duo.mp3", "mp3Piano": "samples/wheel/semi_07_piano.mp3", "mp3Guitar": "samples/wheel/semi_07_guitar.mp3", "sunoTracks": [{"take": 1, "id": "cabfafb7-a88b-4777-9372-1a618554438b", "duration": 60.0, "file": "samples/suno/suno_11_a.m4a", "sunoUrl": "https://suno.com/song/cabfafb7-a88b-4777-9372-1a618554438b"}, {"take": 2, "id": "be8cf767-83d7-4fe7-ad7c-0592c1d25075", "duration": 55.0, "file": "samples/suno/suno_11_b.m4a", "sunoUrl": "https://suno.com/song/be8cf767-83d7-4fe7-ad7c-0592c1d25075"}]}, {"num": "12", "semi": 11, "emoji": "🎻", "nameEN": "Harmonic Minor", "nameKR": "하모닉 마이너 (화성단음계 고전 비장미)", "roman": "i – iv – V7 – vii°", "chordsC": "Cm – Fm – G7 – Bdim7", "bars8": "Cm | Fm | G7 | B°7  //  Cm | Fm | G7–B°7 | Cm", "accent": "#E11D48", "group": "④ 계단식 하행 · 반음 마찰 · 고전 격정", "steps": [{"clock": 0, "label": "i(Cm)", "role": "unity"}, {"clock": 5, "label": "iv(Fm)", "role": "variety"}, {"clock": 7, "label": "V7(G7)", "role": "emphasis"}, {"clock": 11, "label": "vii°(B°7)", "role": "emphasis"}], "geometry": "12시(i) → 5시(iv) → 7시(V7)를 거쳐 으뜸음 바로 반음 아래인 11시(vii°, 감7화음)까지 바짝 조여 올라와 12시로 꽂히는 고전 인력 도형입니다.", "principle": "자연단음계의 7번째 음(시b)을 반음 끌어올린 이끔음(시♮)을 통해 강력한 G7(V7)과 단3도 간격의 대칭 불안정 화음 Bdim7(vii°)을 연달아 터뜨립니다. 으뜸화음 Cm로 돌아가려는 중력이 극대화되어 클래식 협주곡이나 탱고 특유의 운명적인 격정을 자아냅니다.", "songs": ["비발디 – 〈사계 중 '겨울' 1악장〉 / 베토벤 – 〈월광 소나타 3악장〉 : V7과 dim7이 숨 가쁘게 몰아붙이다 단조 으뜸음으로 꽂히는 격정 구간", "아스토르 피아졸라 – 〈리베르탱고(Libertango)〉 및 Muse – 〈Plug In Baby〉 계열의 클래시컬 단조 테마"], "usageTip": "클래식 크로스오버·현악 협주곡·탱고·심포닉 록/메탈에서 가장 정통적이고 극적인 긴장-해결 구도를 세울 때 핵심이 됩니다.", "mp3Duo": "samples/wheel/semi_11_duo.mp3", "mp3Piano": "samples/wheel/semi_11_piano.mp3", "mp3Guitar": "samples/wheel/semi_11_guitar.mp3", "sunoTracks": [{"take": 1, "id": "930c4fd3-00e8-48f2-9ef2-86e6485c8e0b", "duration": 66.1, "file": "samples/suno/suno_12_a.m4a", "sunoUrl": "https://suno.com/song/930c4fd3-00e8-48f2-9ef2-86e6485c8e0b"}, {"take": 2, "id": "bf5eba87-7a32-4b0e-a418-24afa49f80dd", "duration": 64.7, "file": "samples/suno/suno_12_b.m4a", "sunoUrl": "https://suno.com/song/bf5eba87-7a32-4b0e-a418-24afa49f80dd"}]}];
+
+    let selectedNum = "01";
+    let sampleKind = "duo"; // 'duo' | 'piano' | 'guitar'
+    let playState = null;   // { num, source: 'wheel'|'suno', sub: 'duo'|'piano'|'guitar'|1|2, stepIdx: -1, barNum: 0 }
+
+    const audioEl = document.getElementById("masterAudio");
+
+    function roleColor(role) {
+      if (role === "unity") return "#BA8579";
+      if (role === "variety") return "#BFA97A";
+      return "#95B397";
+    }
+
+    function clockPt(clockIdx, r, cx = 170, cy = 163) {
+      const rad = ((clockIdx * 30 - 90) * Math.PI) / 180;
+      return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+    }
+
+    function getChordByNum(num) {
+      return CHORDS.find((c) => c.num === num) || CHORDS[0];
+    }
+
+    function getWheelUrl(chord, kind) {
+      if (kind === "piano") return chord.mp3Piano;
+      if (kind === "guitar") return chord.mp3Guitar;
+      return chord.mp3Duo;
+    }
+
+    function computeWheelStep(semi, sec) {
+      const beatSec = 60 / 104;
+      const beat = Math.max(0, (sec - 0.2) / beatSec);
+      const barNum = Math.min(8, Math.max(1, Math.floor(beat / 4) + 1));
+      let stepIdx = 0;
+      if (beat < 4) stepIdx = 0;
+      else if (beat < 8) stepIdx = 1;
+      else if (beat < 12) stepIdx = 2;
+      else if (beat < 16) stepIdx = 3;
+      else if (beat < 20) stepIdx = 0;
+      else if (beat < 24) stepIdx = 1;
+      else if (beat < 26) stepIdx = 2;
+      else if (beat < 28) stepIdx = 3;
+      else {
+        if (semi === 5) stepIdx = 3;
+        else if (semi === 4 || semi === 8) stepIdx = 2;
+        else stepIdx = 0;
+      }
+      return { stepIdx, barNum };
+    }
+
+    function renderWheelSvg() {
+      const c = getChordByNum(selectedNum);
+      const svg = document.getElementById("wheelSvg");
+      const R = 104, cx = 170, cy = 163;
+
+      const stepPts = c.steps.map((s, idx) => ({ ...s, order: idx + 1, pt: clockPt(s.clock, R, cx, cy) }));
+      const uniqMap = new Map();
+      stepPts.forEach((s) => {
+        if (!uniqMap.has(s.clock)) uniqMap.set(s.clock, { ...s, orders: [s.order], labels: [s.label] });
+        else {
+          uniqMap.get(s.clock).orders.push(s.order);
+          if (!uniqMap.get(s.clock).labels.includes(s.label)) uniqMap.get(s.clock).labels.push(s.label);
+        }
+      });
+      const uniqVerts = Array.from(uniqMap.values());
+      const polyPoints = stepPts.map((s) => `${s.pt.x.toFixed(1)},${s.pt.y.toFixed(1)}`).join(" ");
+
+      const activeStepIdx = (playState && playState.num === c.num) ? playState.stepIdx : -1;
+      const activeClock = activeStepIdx >= 0 && c.steps[activeStepIdx] ? c.steps[activeStepIdx].clock : -1;
+
+      let html = `
+        <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="rgba(220,232,221,0.2)" stroke-width="1.6" />
+        <circle cx="${cx}" cy="${cy}" r="68" fill="none" stroke="rgba(220,232,221,0.09)" stroke-dasharray="3 3" />
+        <polygon points="${polyPoints}" fill="rgba(176,202,177,0.16)" stroke="${c.accent}" stroke-opacity="0.72" stroke-width="2.5" stroke-linejoin="round" />
+      `;
+
+      CLOCK_NOTES.forEach((cn) => {
+        const p = clockPt(cn.idx, R, cx, cy);
+        const lp = clockPt(cn.idx, R + 27, cx, cy);
+        const isVert = uniqMap.has(cn.idx);
+        const isLit = cn.idx === activeClock;
+        html += `
+          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isVert ? 4.5 : 3.2}" fill="${isVert ? '#DCE6DD' : 'rgba(200,214,202,0.28)'}" />
+          <text x="${lp.x.toFixed(1)}" y="${(lp.y + 4).toFixed(1)}" text-anchor="middle" fill="${isLit ? '#FDE047' : (isVert ? '#EFF5F0' : '#8D9C8F')}" font-size="${isVert ? '11' : '9.8'}" font-weight="${isLit || isVert ? '800' : '600'}">${cn.roman}(${cn.note})</text>
+        `;
+      });
+
+      uniqVerts.forEach((v) => {
+        const isLit = v.clock === activeClock;
+        const fillCol = isLit ? "#FDE047" : roleColor(v.role);
+        const r = isLit ? 15 : 11.5;
+        const ordText = v.orders.join("·");
+        html += `
+          <g style="cursor:pointer;" onclick="playWheelSample('${c.num}')">
+            ${isLit ? `<circle cx="${v.pt.x.toFixed(1)}" cy="${v.pt.y.toFixed(1)}" r="21" fill="rgba(253,224,71,0.24)" />` : ""}
+            <circle cx="${v.pt.x.toFixed(1)}" cy="${v.pt.y.toFixed(1)}" r="${r}" fill="${fillCol}" stroke="#1A201B" stroke-width="2" />
+            <text x="${v.pt.x.toFixed(1)}" y="${(v.pt.y + 3.8).toFixed(1)}" text-anchor="middle" fill="#182019" font-size="10.2" font-weight="900">${ordText}</text>
+          </g>
+        `;
+      });
+
+      const centerSub = (activeStepIdx >= 0 && c.steps[activeStepIdx])
+        ? `현재 울리는 화음: ${c.steps[activeStepIdx].label}`
+        : c.chordsC;
+
+      html += `
+        <text x="${cx}" y="${cy - 5}" text-anchor="middle" fill="#F4F8F4" font-size="12.5" font-weight="800">${c.roman}</text>
+        <text x="${cx}" y="${cy + 13}" text-anchor="middle" fill="${activeStepIdx >= 0 ? '#FDE047' : '#B7C5B8'}" font-size="10.5" font-weight="700">${centerSub}</text>
+      `;
+      svg.innerHTML = html;
+
+      document.getElementById("wheelActiveLabel").textContent = `${c.emoji} ${c.num}. ${c.nameEN}`;
+      const mainBtn = document.getElementById("wheelMainPlayBtn");
+      const isWheelPlayingThis = playState && playState.num === c.num && playState.source === "wheel";
+      mainBtn.textContent = isWheelPlayingThis ? "⏹ 샘플 정지" : "▶ 8마디 샘플 듣기";
+      mainBtn.classList.toggle("is-playing", Boolean(isWheelPlayingThis));
+
+      ["duo", "piano", "guitar"].forEach((k) => {
+        const el = document.getElementById(k === "duo" ? "tabDuo" : k === "piano" ? "tabPiano" : "tabGuitar");
+        if (el) el.classList.toggle("active", sampleKind === k);
+      });
+    }
+
+    function renderSelectorAndFocus() {
+      const grid = document.getElementById("presetGrid");
+      grid.innerHTML = CHORDS.map((c) => {
+        const isSel = c.num === selectedNum;
+        const isPl = playState && playState.num === c.num;
+        return `
+          <button type="button" class="preset-btn ${isSel ? 'selected' : ''} ${isPl ? 'playing' : ''}" onclick="selectChord('${c.num}', false)">
+            <span class="p-meta">
+              <span class="p-title">${c.emoji} ${c.num}. ${c.nameEN}</span>
+              <span class="p-roman">${c.roman}</span>
+            </span>
+            <span class="mini-play" title="8마디 샘플 바로 듣기" onclick="event.stopPropagation(); toggleWheelCardPlay('${c.num}')">${isPl && playState.source === 'wheel' ? '■' : '▶'}</span>
+          </button>
+        `;
+      }).join("");
+
+      const cur = getChordByNum(selectedNum);
+      const sunoBtns = (cur.sunoTracks || []).map((tr) => {
+        const active = playState && playState.num === cur.num && playState.source === "suno" && playState.sub === tr.take;
+        return `<button type="button" class="btn btn-suno ${active ? 'is-playing' : ''}" onclick="playSunoSample('${cur.num}', ${tr.take})">${active ? '⏸' : '▶'} 🤖 Suno ${tr.take}번곡 (${tr.duration}s)</button>`;
+      }).join("");
+
+      const isDuo = playState && playState.num === cur.num && playState.source === "wheel" && playState.sub === "duo";
+      const isPno = playState && playState.num === cur.num && playState.source === "wheel" && playState.sub === "piano";
+      const isGtr = playState && playState.num === cur.num && playState.source === "wheel" && playState.sub === "guitar";
+
+      document.getElementById("focusSummaryBox").innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+          <strong style="font-size:0.92rem; color:#F6FAF6;">${cur.emoji} ${cur.num}. ${cur.nameEN} — ${cur.nameKR}</strong>
+          <a href="#card-${cur.num}" style="font-size:0.74rem; color:#B0CAB1; text-decoration:none; font-weight:700;">↓ 아래 상세 해설로 이동</a>
+        </div>
+        <div style="font-size:0.8rem; color:#D8E3D9;"><strong>📐 도형·원리:</strong> ${cur.geometry}</div>
+        <div style="font-size:0.79rem; color:#C4D4C6;"><strong>🎵 대표곡 구간:</strong> ${cur.songs[0]}</div>
+        <div class="btn-row" style="margin-top:2px;">
+          <button type="button" class="btn btn-sage ${isDuo ? 'is-playing' : ''}" onclick="playWheelSample('${cur.num}', 'duo')">${isDuo ? '⏸' : '▶'} 🎹+🎸 8마디 합주</button>
+          <button type="button" class="btn ${isPno ? 'is-playing' : ''}" onclick="playWheelSample('${cur.num}', 'piano')">${isPno ? '⏸' : '▶'} 🎹 피아노만</button>
+          <button type="button" class="btn ${isGtr ? 'is-playing' : ''}" onclick="playWheelSample('${cur.num}', 'guitar')">${isGtr ? '⏸' : '▶'} 🎸 기타만</button>
+          ${sunoBtns}
+        </div>
+      `;
+    }
+
+    function renderEduCards() {
+      const box = document.getElementById("eduCardsContainer");
+      box.innerHTML = CHORDS.map((c) => {
+        const isAct = playState && playState.num === c.num;
+        const isDuo = isAct && playState.source === "wheel" && playState.sub === "duo";
+        const isPno = isAct && playState.source === "wheel" && playState.sub === "piano";
+        const isGtr = isAct && playState.source === "wheel" && playState.sub === "guitar";
+
+        const sunoHtml = (c.sunoTracks || []).map((tr) => {
+          const sAct = isAct && playState.source === "suno" && playState.sub === tr.take;
+          return `
+            <button type="button" class="btn btn-suno ${sAct ? 'is-playing' : ''}" onclick="playSunoSample('${c.num}', ${tr.take})">
+              ${sAct ? '⏸' : '▶'} 🤖 Suno ${tr.take}번곡 (${tr.duration}s)
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <article class="edu-card ${c.num === selectedNum ? 'active-card' : ''}" id="card-${c.num}" style="--card-accent:${c.accent};">
+            <div class="edu-head">
+              <div class="edu-title-group">
+                <span class="num-chip">색상 ${c.num} · ${c.group}</span>
+                <span class="edu-name">${c.emoji} ${c.nameEN} <span style="font-weight:600; font-size:0.88rem; color:#C4D0C5;">(${c.nameKR})</span></span>
+              </div>
+              <span class="formula-badge">${c.roman} &nbsp;|&nbsp; ${c.chordsC}</span>
+            </div>
+
+            <div class="edu-grid">
+              <div class="info-cell">
+                <span class="cell-label">① 색상환 기하학 도형 &amp; 8마디 진행</span>
+                <div class="cell-body">${c.geometry}<br/><code style="display:inline-block; margin-top:4px; font-size:0.76rem; color:#CFE2D0; background:#1E231F; padding:2px 7px; border-radius:6px;">${c.bars8}</code></div>
+              </div>
+              <div class="info-cell">
+                <span class="cell-label">② 화성 작동 원리 (왜 이런 소리가 날까?)</span>
+                <div class="cell-body">${c.principle}</div>
+              </div>
+              <div class="info-cell">
+                <span class="cell-label">③ 대표 명곡 &amp; 집중해서 들어볼 구간</span>
+                <ul class="song-ul">
+                  ${c.songs.map((s) => `<li>${s}</li>`).join("")}
+                </ul>
+              </div>
+              <div class="info-cell">
+                <span class="cell-label">④ 실전 작곡 &amp; 구간 배치 팁</span>
+                <div class="cell-body">${c.usageTip}</div>
+              </div>
+            </div>
+
+            <div class="audio-bar">
+              <div class="audio-group">
+                <span class="group-tag">🎹 직접 만든 8마디 기준 샘플:</span>
+                <button type="button" class="btn btn-sage ${isDuo ? 'is-playing' : ''}" onclick="playWheelSample('${c.num}', 'duo')">${isDuo ? '⏸' : '▶'} 🎹+🎸 합주</button>
+                <button type="button" class="btn ${isPno ? 'is-playing' : ''}" onclick="playWheelSample('${c.num}', 'piano')">${isPno ? '⏸' : '▶'} 🎹 피아노만</button>
+                <button type="button" class="btn ${isGtr ? 'is-playing' : ''}" onclick="playWheelSample('${c.num}', 'guitar')">${isGtr ? '⏸' : '▶'} 🎸 기타 아르페지오만</button>
+              </div>
+              <div class="audio-group">
+                <span class="group-tag">🤖 Suno 무커버 40초 순수 화성:</span>
+                ${sunoHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function updateDock() {
+      const dock = document.getElementById("dockBar");
+      if (!playState) {
+        dock.classList.remove("visible");
+        document.getElementById("barCounterBadge").textContent = "대기 중 · 카드를 선택해 보세요";
+        return;
+      }
+      dock.classList.add("visible");
+      const c = getChordByNum(playState.num);
+      if (playState.source === "wheel") {
+        const kindTxt = playState.sub === "piano" ? "🎹 8마디 기준 피아노 단독" : playState.sub === "guitar" ? "🎸 8마디 기준 통기타 아르페지오 단독" : "🎹+🎸 8마디 기준 피아노+기타 합주";
+        document.getElementById("dockKindLabel").textContent = kindTxt;
+        document.getElementById("dockTrackTitle").textContent = `색상 ${c.num}. ${c.nameEN} (${c.roman})`;
+      } else {
+        const tr = (c.sunoTracks || []).find((x) => x.take === playState.sub);
+        document.getElementById("dockKindLabel").textContent = "🤖 Suno v6.1 무커버 40초 순수 블럭 코드 피아노";
+        document.getElementById("dockTrackTitle").textContent = `색상 ${c.num}. ${c.nameEN} — Suno ${playState.sub}번곡 (${tr ? tr.duration + 's' : ''})`;
+      }
+
+      const q = document.getElementById("dockQuickSwitch");
+      const sunoQ = (c.sunoTracks || []).map((tr) => {
+        const act = playState.source === "suno" && playState.sub === tr.take;
+        return `<button type="button" class="btn btn-suno ${act ? 'is-playing' : ''}" onclick="playSunoSample('${c.num}', ${tr.take})">🤖 ${tr.take}번</button>`;
+      }).join("");
+      q.innerHTML = `
+        <button type="button" class="btn ${playState.source === 'wheel' && playState.sub === 'duo' ? 'is-playing' : ''}" onclick="playWheelSample('${c.num}', 'duo')">🎹+🎸</button>
+        <button type="button" class="btn ${playState.source === 'wheel' && playState.sub === 'piano' ? 'is-playing' : ''}" onclick="playWheelSample('${c.num}', 'piano')">🎹</button>
+        <button type="button" class="btn ${playState.source === 'wheel' && playState.sub === 'guitar' ? 'is-playing' : ''}" onclick="playWheelSample('${c.num}', 'guitar')">🎸</button>
+        ${sunoQ}
+      `;
+    }
+
+    function renderAll() {
+      renderWheelSvg();
+      renderSelectorAndFocus();
+      renderEduCards();
+      updateDock();
+    }
+
+    function selectChord(num, autoPlay = false) {
+      selectedNum = num;
+      if (autoPlay || (playState && playState.source === "wheel")) {
+        playWheelSample(num, sampleKind);
+      } else {
+        renderAll();
+      }
+    }
+
+    function toggleCurrentWheelSample() {
+      if (playState && playState.num === selectedNum && playState.source === "wheel") {
+        stopPlayback();
+      } else {
+        playWheelSample(selectedNum, sampleKind);
+      }
+    }
+
+    function toggleWheelCardPlay(num) {
+      if (playState && playState.num === num && playState.source === "wheel") {
+        stopPlayback();
+      } else {
+        playWheelSample(num, sampleKind);
+      }
+    }
+
+    function switchSampleKind(nextKind) {
+      sampleKind = nextKind;
+      if (playState && playState.source === "wheel") {
+        const curSec = audioEl.currentTime || 0;
+        playWheelSample(playState.num, nextKind, curSec);
+      } else {
+        renderAll();
+      }
+    }
+
+    function playWheelSample(num, kindOverride, seekSec = 0) {
+      const kind = kindOverride || sampleKind;
+      if (!seekSec && playState && playState.num === num && playState.source === "wheel" && playState.sub === kind && !audioEl.paused) {
+        stopPlayback();
+        return;
+      }
+      selectedNum = num;
+      sampleKind = kind;
+      const c = getChordByNum(num);
+      const url = getWheelUrl(c, kind);
+      const info = computeWheelStep(c.semi, seekSec || 0);
+      playState = { num, source: "wheel", sub: kind, stepIdx: info.stepIdx, barNum: info.barNum };
+      renderAll();
+
+      audioEl.src = url;
+      if (seekSec > 0.05) {
+        const onMeta = () => {
+          audioEl.removeEventListener("loadedmetadata", onMeta);
+          try {
+            if (seekSec < (audioEl.duration || 20) - 0.2) audioEl.currentTime = seekSec;
+          } catch (e) {}
+          audioEl.play().catch(() => {});
+        };
+        audioEl.addEventListener("loadedmetadata", onMeta);
+        audioEl.load();
+      } else {
+        audioEl.play().catch(() => {});
+      }
+    }
+
+    function playSunoSample(num, take) {
+      if (playState && playState.num === num && playState.source === "suno" && playState.sub === take && !audioEl.paused) {
+        stopPlayback();
+        return;
+      }
+      selectedNum = num;
+      const c = getChordByNum(num);
+      const tr = (c.sunoTracks || []).find((x) => x.take === take);
+      if (!tr) return;
+      playState = { num, source: "suno", sub: take, stepIdx: 0, barNum: 1 };
+      renderAll();
+      audioEl.src = tr.file;
+      audioEl.play().catch(() => {});
+    }
+
+    function stopPlayback() {
+      try {
+        audioEl.pause();
+        audioEl.removeAttribute("src");
+        audioEl.load();
+      } catch (e) {}
+      playState = null;
+      renderAll();
+    }
+
+    audioEl.addEventListener("timeupdate", () => {
+      if (!playState || audioEl.paused) return;
+      const c = getChordByNum(playState.num);
+      const t = audioEl.currentTime || 0;
+      if (playState.source === "wheel") {
+        const info = computeWheelStep(c.semi, t);
+        if (info.stepIdx !== playState.stepIdx || info.barNum !== playState.barNum) {
+          playState.stepIdx = info.stepIdx;
+          playState.barNum = info.barNum;
+          renderWheelSvg();
+        }
+        document.getElementById("barCounterBadge").textContent = `▶ 8마디 기준 샘플 재생 중 · ${info.barNum}/8마디 (${c.steps[info.stepIdx]?.label || ''})`;
+      } else {
+        const cycStep = Math.floor(t / 2.5) % 4;
+        if (cycStep !== playState.stepIdx) {
+          playState.stepIdx = cycStep;
+          renderWheelSvg();
+        }
+        const dur = audioEl.duration ? Math.round(audioEl.duration) : "";
+        document.getElementById("barCounterBadge").textContent = `▶ Suno ${playState.sub}번곡 재생 중 · ${Math.floor(t)}초${dur ? ' / ' + dur + '초' : ''}`;
+      }
+    });
+
+    audioEl.addEventListener("ended", () => {
+      playState = null;
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
